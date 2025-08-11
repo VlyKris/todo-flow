@@ -33,11 +33,17 @@ const schema = defineSchema(
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
     // add other tables here
-
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    todos: defineTable({
+      title: v.string(),
+      description: v.optional(v.string()),
+      completed: v.boolean(),
+      priority: v.union(v.literal("low"), v.literal("medium"), v.literal("high")),
+      dueDate: v.optional(v.number()),
+      userId: v.id("users"),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_and_completed", ["userId", "completed"])
+      .index("by_user_and_priority", ["userId", "priority"]),
   },
   {
     schemaValidation: false,
